@@ -32,8 +32,7 @@ El sistema se encuentra **completamente funcional** y listo para su evaluación.
 - **Frontend:** HTML5, CSS3, JavaScript (Vanilla), Fetch API.
 - **Control de versiones:** Git y GitHub.
 
-##  Instalación y Ejecución Local
-
 1. **Clona el repositorio:**
    ```bash
    git clone https://github.com/meneses13lup-svg/alma-estetica-.git
+   DOCUMENTO REVISADO POR IVONNE, MICHELLE Y OSCAR
