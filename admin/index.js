@@ -47,51 +47,40 @@ const titles = {
 };
 
 
-// URL del API administrativo de Node.js
-const API_URL = 'https://alma-estetica.onrender.com/api/admin';
-
 async function api(action, data = null) {
-    const url = `${API_URL}?action=${encodeURIComponent(action)}`;
+    const url = new URL('./api.php', window.location.href);
+    url.searchParams.set('action', action);
 
-    const options = {
-        method: data !== null ? 'POST' : 'GET',
+    const options = data !== null ? {
+        method: 'POST',
         headers: {
-            'Accept': 'application/json'
-        }
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    } : {
+        method: 'GET'
     };
 
-    if (data !== null) {
-        options.headers['Content-Type'] = 'application/json';
-        options.body = JSON.stringify(data);
-    }
+    const response = await fetch(url, options);
 
-    let response;
-
-    try {
-        response = await fetch(url, options);
-    } catch (error) {
-        throw new Error(
-            'No se pudo conectar con el servidor Node.js. Verifica que esté ejecutándose.'
-        );
-    }
+    const texto = await response.text();
 
     let result;
 
     try {
-        result = await response.json();
+        result = JSON.parse(texto);
     } catch (error) {
+        console.error('Respuesta recibida del servidor:', texto);
         throw new Error(
-            `El servidor no devolvió JSON válido. Código HTTP: ${response.status}`
+            `El servidor no devolvió JSON. Código HTTP: ${response.status}. Revisa la ruta de api.php y los errores de PHP.`
         );
     }
 
     if (!response.ok || result.error || result.success === false) {
-        throw new Error(
-            result.error || result.message || `Error HTTP ${response.status}`
-        );
+        throw new Error(result.error || 'Error en la solicitud.');
     }
 
-    return Array.isArray(result.data) ? result.data : result;
+    return result;
 }
 
 
@@ -241,20 +230,9 @@ async function openForm(type) {
                 const refresh={servicios:cargarServiciosTabla,categorias:cargarCategoriasTabla,sucursales:cargarSucursalesTabla,empleados:cargarEmpleadosTabla,medicos:cargarMedicosTabla}[type];
                 if(refresh) refresh();
                 cargarDatosDashboard();
-                        } catch(err) {
-            console.error('ERROR AL REGISTRAR:', err);
-            console.log('DATOS ENVIADOS:', data);
-
-            toast(err.message, true);
-            submit.disabled = false;
-            submit.textContent = 'Guardar en MySQL';
-        }
-    };
-
-    } catch(e) {
-        console.error('ERROR AL ABRIR FORMULARIO:', e);
-        toast(e.message, true);
-    }
+            } catch(err) { toast(err.message,true); submit.disabled=false; submit.textContent='Guardar en MySQL'; }
+        };
+    } catch(e) { toast(e.message,true); }
 }
 
 function selectHTML(name,placeholder,items,idField,labelField) {
