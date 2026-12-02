@@ -8,7 +8,7 @@
 - **Sánchez Vera Julio Ángel** - UI Designer
 - **Monroy Díaz Joshua Emmanuel** - Project Manager / Data Analyst
 - **Ortiz Maldonado María Ivonne** - Project Manager / Documentación
-- **Velazques Juarez Aixa Michelle** - Documentación
+- **Velazquez Juarez Aixa Michelle** - Documentación
 - **Mendoza Montiel Martín Oscar** - Documentación
 
 ##  Descripción del Problema
